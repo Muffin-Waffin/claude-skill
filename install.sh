@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Links every skill in skills/ into ~/.claude/skills/ (so /graph, /map-route ... show up in Claude Code)
+# Links every skill in skills/ into ~/.gemini/config/skills/ (so graph, map-route ... are discovered by Antigravity)
 # and runs the one-time kit setup. Re-run it after a git pull to pick up new skills.
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-DEST="${CLAUDE_SKILLS_DIR:-$HOME/.claude/skills}"
+DEST="${ANTIGRAVITY_SKILLS_DIR:-$HOME/.gemini/config/skills}"
 mkdir -p "$DEST"
 for d in "$ROOT"/skills/*/; do
   name=$(basename "$d")
